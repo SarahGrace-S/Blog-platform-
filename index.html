@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Platform with Comments</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#667eea,#764ba2);
+      padding:40px;
+      min-height:100vh;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:30px;
+      color:white;
+      font-size:48px;
+    }
+
+    .container{
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .create-post{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom:35px;
+    }
+
+    .create-post h2{
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .create-post input,
+    .create-post textarea{
+      width:100%;
+      padding:14px;
+      margin-top:12px;
+      border:2px solid #ddd;
+      border-radius:8px;
+      outline:none;
+      font-size:16px;
+    }
+
+    .create-post input:focus,
+    .create-post textarea:focus{
+      border-color:#667eea;
+    }
+
+    .create-post button{
+      margin-top:20px;
+      background:#667eea;
+      color:white;
+      border:none;
+      padding:14px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .create-post button:hover{
+      background:#4d5fd1;
+      transform:scale(1.03);
+    }
+
+    .post{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom:30px;
+      animation:fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .post h2{
+      color:#667eea;
+      margin-bottom:15px;
+    }
+
+    .post p{
+      color:#555;
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    .actions{
+      margin-top:20px;
+    }
+
+    .actions button{
+      border:none;
+      padding:10px 15px;
+      margin-right:10px;
+      border-radius:6px;
+      cursor:pointer;
+      color:white;
+      font-size:14px;
+      transition:0.3s;
+    }
+
+    .edit-btn{
+      background:orange;
+    }
+
+    .edit-btn:hover{
+      background:darkorange;
+    }
+
+    .delete-btn{
+      background:red;
+    }
+
+    .delete-btn:hover{
+      background:darkred;
+    }
+
+    .comment-section{
+      margin-top:25px;
+      border-top:2px solid #eee;
+      padding-top:20px;
+    }
+
+    .comment-section h3{
+      margin-bottom:15px;
+      color:#333;
+    }
+
+    .comment-section input{
+      width:75%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      outline:none;
+    }
+
+    .comment-section button{
+      padding:12px 16px;
+      background:green;
+      color:white;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .comment-section button:hover{
+      background:darkgreen;
+    }
+
+    .comment-list{
+      margin-top:20px;
+    }
+
+    .comment{
+      background:#f4f4f4;
+      padding:12px;
+      border-left:5px solid #667eea;
+      border-radius:6px;
+      margin-bottom:12px;
+      color:#444;
+    }
+
+    .default-tag{
+      display:inline-block;
+      background:#667eea;
+      color:white;
+      padding:5px 12px;
+      border-radius:20px;
+      font-size:12px;
+      margin-bottom:15px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>✨ Blog Platform with Comments ✨</h1>
+
+    <div class="create-post">
+
+      <h2>Create Blog Post</h2>
+
+      <input type="text" id="title" placeholder="Enter Blog Title">
+
+      <textarea id="content" rows="5" placeholder="Write your blog content..."></textarea>
+
+      <button onclick="createPost()">🚀 Publish Post</button>
+
+    </div>
+
+    <div id="postsContainer">
+
+      <!-- Default Blog Post -->
+
+      <div class="post">
+
+        <span class="default-tag">Technology</span>
+
+        <h2>The Future of Artificial Intelligence</h2>
+
+        <p>
+          Artificial Intelligence is transforming the world rapidly.
+          From smart assistants to self-driving cars, AI is becoming
+          a major part of our everyday life. In the future, AI will
+          improve healthcare, education, cybersecurity, and many other
+          industries. Learning AI and technology skills today can help
+          students build amazing careers tomorrow.
+        </p>
+
+        <div class="actions">
+
+          <button class="edit-btn" onclick="editPost(this)">
+            Edit
+          </button>
+
+          <button class="delete-btn" onclick="deletePost(this)">
+            Delete
+          </button>
+
+        </div>
+
+        <div class="comment-section">
+
+          <h3>Comments</h3>
+
+          <input type="text" placeholder="Write a comment...">
+
+          <button onclick="addComment(this)">
+            Add Comment
+          </button>
+
+          <div class="comment-list">
+
+            <div class="comment">
+              Amazing blog! AI is really changing the future 🚀
+            </div>
+
+            <div class="comment">
+              Very informative and interesting content 👍
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function createPost(){
+
+      const title =
+        document.getElementById("title").value.trim();
+
+      const content =
+        document.getElementById("content").value.trim();
+
+      if(title === "" || content === ""){
+        alert("Please fill all fields!");
+        return;
+      }
+
+      const post = document.createElement("div");
+
+      post.classList.add("post");
+
+      post.innerHTML = `
+
+        <span class="default-tag">New Post</span>
+
+        <h2>${title}</h2>
+
+        <p>${content}</p>
+
+        <div class="actions">
+
+          <button class="edit-btn" onclick="editPost(this)">
+            Edit
+          </button>
+
+          <button class="delete-btn" onclick="deletePost(this)">
+            Delete
+          </button>
+
+        </div>
+
+        <div class="comment-section">
+
+          <h3>Comments</h3>
+
+          <input type="text" placeholder="Write a comment...">
+
+          <button onclick="addComment(this)">
+            Add Comment
+          </button>
+
+          <div class="comment-list"></div>
+
+        </div>
+
+      `;
+
+      document
+        .getElementById("postsContainer")
+        .prepend(post);
+
+      document.getElementById("title").value = "";
+
+      document.getElementById("content").value = "";
+
+    }
+
+    function deletePost(button){
+
+      button.closest(".post").remove();
+
+    }
+
+    function editPost(button){
+
+      const post = button.closest(".post");
+
+      const title = post.querySelector("h2");
+
+      const content = post.querySelector("p");
+
+      const newTitle =
+        prompt("Edit Title:", title.innerText);
+
+      const newContent =
+        prompt("Edit Content:", content.innerText);
+
+      if(newTitle !== null && newTitle.trim() !== ""){
+        title.innerText = newTitle;
+      }
+
+      if(newContent !== null && newContent.trim() !== ""){
+        content.innerText = newContent;
+      }
+
+    }
+
+    function addComment(button){
+
+      const commentInput =
+        button.previousElementSibling;
+
+      const commentText =
+        commentInput.value.trim();
+
+      if(commentText === ""){
+        alert("Enter a comment!");
+        return;
+      }
+
+      const commentDiv =
+        document.createElement("div");
+
+      commentDiv.classList.add("comment");
+
+      commentDiv.innerHTML = `
+        💬 ${commentText}
+      `;
+
+      button
+        .nextElementSibling
+        .appendChild(commentDiv);
+
+      commentInput.value = "";
+
+    }
+
+  </script>
+
+</body>
+</html>
